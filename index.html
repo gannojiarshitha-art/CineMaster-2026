@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CineMaster 2026</title>
+
+<style>
+body{
+background:#0a0c14;
+color:#eaefeb;
+
+}
+
+
+/* NAVBAR */
+
+.navbar{
+background:#262124;
+padding:15px 25px;
+
+}
+.container {
+  text-align: center;
+}
+
+.clock{
+color:#66fcf1;
+
+}
+
+/* HERO */
+
+.hero-section{
+padding:80px 20px;
+text-align:center;
+color:#4fb7cc;
+}
+
+
+
+
+/* TABLE */
+
+table{
+width:100%;
+
+background:#1f2833;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #45a29e;
+padding:12px;
+text-align:center;
+}
+
+th{
+background:#00ddff;
+color:black;
+}
+
+/* MEDIA */
+
+.media-box{
+background:#1f2833;
+padding:20px;
+margin-top:30px;
+text-align:center;
+}
+
+/* BOOKING FORM */
+
+.booking-form{
+background:#1f2833;
+padding:25px;
+margin-top:40px;
+border-radius:10px;
+}
+
+input,select{
+width:95%;
+padding:10px;
+margin:8px 0;
+background:#0b0c10;
+border:1px solid #4acde4;
+color:white;
+}
+
+button{
+background:#66d6fc;
+padding:15px 20px;
+
+}
+
+/* SEAT SYSTEM */
+
+.seat-container{
+margin-top:30px;
+text-align:center;
+}
+
+.seat{
+width:40px;
+height:40px;
+background:#45a29e;
+margin:5px;
+display:inline-block;
+cursor:pointer;
+border-radius:5px;
+}
+
+.seat:hover{
+background:#66fcf1;
+}
+
+/* RATING */
+
+.star{
+font-size:25px;
+cursor:pointer;
+color:gray;
+}
+
+.star:hover{
+color:gold;
+}
+
+footer{
+text-align:center;
+background:#1f2833;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<h2 style="color:#00ddff">CineMaster</h2>
+<div class="clock" id="time"></div>
+</div>
+<!-- MOVIE SEARCH -->
+
+<h2>Search Movie</h2>
+<input type="text" id="searchMovie" placeholder="Search movie name">
+<button onclick="searchMovie()">Search</button>
+
+<div class="hero-section">
+<h1>Experience Cinema Like Never Before</h1>
+<p>Browse the latest <b>Blockbusters of 2026</b></p>
+</div>
+
+<div class="container">
+  <img src="varanasi poster.jpg">
+</div>
+
+
+<!-- SHOWTIME TABLE -->
+
+<h2>Showtime Schedule</h2>
+
+<table>
+
+<tr>
+<th>Movie</th>
+<th>Screen</th>
+<th>Time</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td rowspan="2">Interstellar II</td>
+<td>IMAX 1</td>
+<td>10:00 AM</td>
+<td rowspan="3">Fast Filling</td>
+</tr>
+
+<tr>
+<td>Screen 4</td>
+<td>02:00 PM</td>
+</tr>
+
+<tr>
+<td colspan="2">Special Night Show</td>
+<td>11:30 PM</td>
+</tr>
+
+</table>
+
+<hr>
+
+<!-- VIDEO -->
+
+<div class="media-box">
+
+<h2>Official Trailer</h2>
+
+<iframe width="560" height="315"
+src="https://www.youtube.com/embed/NF2P5MxVU9w"
+allowfullscreen></iframe>
+
+<h3>Theme Music</h3>
+
+<audio controls>
+<source src="sanchari sonj.mpeg">
+</audio>
+
+</div>
+
+<hr>
+
+<!-- SEAT SELECTION -->
+
+<h2>Select Your Seat</h2>
+
+<div class="seat-container">
+
+<div class="seat" onclick="selectSeat(this)">A1</div>
+<div class="seat" onclick="selectSeat(this)">A2</div>
+<div class="seat" onclick="selectSeat(this)">A3</div>
+<div class="seat" onclick="selectSeat(this)">A4</div>
+
+<br>
+
+<div class="seat" onclick="selectSeat(this)">B1</div>
+<div class="seat" onclick="selectSeat(this)">B2</div>
+<div class="seat" onclick="selectSeat(this)">B3</div>
+<div class="seat" onclick="selectSeat(this)">B4</div>
+
+</div>
+
+<p id="seatResult"></p>
+
+<hr>
+
+<!-- MOVIE RATING -->
+
+<h2>Rate This Movie</h2>
+
+<span class="star" onclick="rateMovie(1)">⭐</span>
+<span class="star" onclick="rateMovie(2)">⭐</span>
+<span class="star" onclick="rateMovie(3)">⭐</span>
+<span class="star" onclick="rateMovie(4)">⭐</span>
+<span class="star" onclick="rateMovie(5)">⭐</span>
+
+<p id="ratingResult"></p>
+
+<hr>
+
+<!-- BOOKING FORM -->
+
+<div class="booking-form">
+
+<h2>Book Your Tickets</h2>
+
+<form id="bookingForm">
+
+<label>Name</label>
+<input type="text" id="user">
+
+<label>Email</label>
+<input type="email" id="email">
+
+<label>Select Movie</label>
+<select id="movie">
+
+<option>Interstellar II</option>
+<option>Cyberpunk 2077: The Movie</option>
+<option>Nature's Call</option>
+
+</select>
+<br>
+<label>Seats</label><br>
+<input type="number" id="seats" min="1" max="10">
+
+<br><br>
+
+<button type="submit">Confirm Booking</button>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>© 2026 CineMaster Global</p>
+
+</footer>
+
+<script>
+
+/* Welcome Message */
+
+window.onload=function(){
+alert("Welcome to CineMaster 2026 🎬");
+}
+
+/* LIVE CLOCK */
+
+function showTime(){
+
+let now=new Date();
+
+document.getElementById("time").innerHTML=
+now.toLocaleTimeString();
+
+}
+
+setInterval(showTime,1000);
+
+
+/*movie selection*/
+
+function searchMovie(){
+
+let input=
+document.getElementById("searchMovie")
+.value.toLowerCase();
+
+if(input=="interstellar ii"){
+alert("Movie Found: Interstellar II");
+}
+
+else if(input=="cyberpunk 2077"){
+alert("Movie Found: Cyberpunk 2077: The Movie");
+}
+
+else if(input=="nature's call"){
+alert("Movie Found: Nature's Call");
+}
+
+else{
+alert("Movie not available");
+}
+
+}
+
+/*seat selection*/
+
+function selectSeat(seat){
+
+seat.style.backgroundColor="green";
+
+document.getElementById("seatResult").innerHTML=
+"Selected Seat: "+seat.innerText;
+
+}
+
+/*rating*/
+
+function rateMovie(stars){
+
+document.getElementById("ratingResult").innerHTML=
+"You rated this movie "+stars+" stars ⭐";
+
+}
+
+/*booking form*/
+
+document.getElementById("bookingForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("user").value;
+let email=document.getElementById("email").value;
+let movie=document.getElementById("movie").value;
+let seats=document.getElementById("seats").value;
+
+if(name=="" || email=="" || seats==""){
+
+alert("Please fill all details");
+return;
+
+}
+
+if(seats>10){
+
+alert("Maximum 10 seats allowed");
+return;
+
+}
+
+alert(
+"Booking Confirmed 🎟\n\n"+
+"Name: "+name+
+"\nMovie: "+movie+
+"\nSeats: "+seats
+);
+
+});
+
+</script>
+
+</body>
+</html>
